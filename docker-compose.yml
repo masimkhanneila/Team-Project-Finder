@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: teamfinder
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace_with_local_password}
+      POSTGRES_DB: teamfinder
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - teamfinder_postgres:/var/lib/postgresql/data
+      - ./tools/init-test-db.sql:/docker-entrypoint-initdb.d/01-init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teamfinder -d teamfinder"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  teamfinder_postgres:

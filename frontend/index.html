@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8fc">
+  <meta name="description" content="Find a team for your next student project. Post projects, discover skills and collaborate.">
+  <title>Team Project Finder — Find your project people</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<div class="announcement">Find teammates. Build something together.</div>
+  <header class="topbar">
+    <div class="container nav-shell">
+      <a class="brand" href="/" aria-label="Team Project Finder home"><span class="brand-mark" aria-hidden="true"><img src="/static/logo.svg" alt="" width="30" height="30"></span><span>Team Project Finder</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button type="button" class="nav-link active" data-action="nav" data-view="explore">Discover</button>
+        <button type="button" class="nav-link auth-only" data-action="nav" data-view="mine" hidden>My Teams</button>
+        <button type="button" class="nav-link auth-only" data-action="nav" data-view="applications" hidden>Applications</button>
+        <button class="nav-link auth-only" data-action="nav" data-view="students" hidden>Students</button><button class="nav-link auth-only" data-action="nav" data-view="saved" hidden>Saved</button><button class="nav-link auth-only" data-action="profile" hidden>Profile</button>
+      </nav>
+      <div class="nav-actions">
+        <span class="welcome" id="welcome" hidden></span>
+        <button class="btn btn-ghost" id="loginBtn" data-action="login">Log in</button>
+        <button class="btn btn-primary" id="registerBtn" data-action="register">Sign up <span aria-hidden="true">↗</span></button>
+        <button class="btn btn-ghost" id="logoutBtn" data-action="logout" hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="projects-section" class="catalog container">
+      <div class="section-top">
+        <div><h2 id="sectionTitle">Find the project that needs your skills.</h2><p id="sectionSubtitle">Browse open teams, see which roles are missing, and request to join.</p></div>
+        <button type="button" id="sectionCreate" class="btn btn-dark" data-action="create">+ Create a project</button>
+      </div>
+      <div id="filters" class="filter-bar">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">Search projects or skills</span><input id="searchInput" type="search" placeholder="Search project names, skills or keywords…" autocomplete="off"></label>
+        <label class="select-wrap"><span class="sr-only">Category</span><select id="categoryFilter"><option value="">All categories</option><option>Technology</option><option>Research</option><option>Design</option><option>Business</option><option>Social Impact</option><option>Other</option></select></label>
+        <label class="toggle"><input id="openFilter" type="checkbox"><span class="toggle-track"></span><span>Open spots only</span></label>
+      </div>
+      <div class="results-bar"><span id="resultsSummary">Loading projects…</span></div>
+      <div id="view" aria-live="polite" aria-busy="true"><div class="loader">Loading projects <span class="spinner"></span></div></div>
+    </section>
+    <section class="bottom-cta"><div class="container"><div><span class="section-overline">YOUR NEXT CHAPTER</span><h2>Got an idea worth building?</h2><p>The right teammates are just one project post away.</p></div><button type="button" class="btn btn-light btn-large" data-action="create">Post your idea <span aria-hidden="true">↗</span></button></div></section>
+  </main>
+  <footer class="footer"><div class="container"><span class="brand footer-brand"><span class="brand-mark" aria-hidden="true"><img src="/static/logo.svg" alt="" width="30" height="30"></span>Team Project Finder</span><p>Find your people. Build something together.</p><span>Make something meaningful together ✦</span></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="modal" class="modal-backdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button type="button" class="modal-close" data-action="close-modal" aria-label="Close dialog">×</button><div id="modalBody"></div></div></div>
+</body>
+</html>
