@@ -1,4 +1,3 @@
-"""Argon2 password hashes + signed JWT Bearer authentication."""
 from datetime import datetime, timedelta, timezone
 import jwt
 from fastapi import Depends, HTTPException, status
@@ -38,7 +37,7 @@ def current_user(
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise auth_error
     try:
-        payload = jwt.decode(credentials.credentials, JWT_SECRET_KEY, algorithms=["HS256"])
+        payload = jwt.decode(credentials.credentials, JWT_SECRET_KEY, algorithms=["HS256"],options={"require": ["exp", "sub"]})
         user_id = int(payload["sub"])
         if user_id < 1:
             raise ValueError("invalid id")
