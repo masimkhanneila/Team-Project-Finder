@@ -29,3 +29,13 @@ Create a private shared GitLab repository, add all four members and examiner acc
 
 ## Verification
 17 pytest functions passed using a temporary SQLite test fixture, and the original smoke check passed. JavaScript syntax checked. Real PostgreSQL tests and migrations, browser testing and hosted deployment are still required. No cloud resources or repository have been provisioned.
+
+
+### Authentication Security
+
+- Argon2 password hashing.
+- JWT authentication with HS256.
+- Required expiration and subject claims.
+- Dummy password verification to reduce timing attacks.
+- Backend authorization and ownership checks.
+- Automated authentication and security tests.
