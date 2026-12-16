@@ -39,8 +39,10 @@ def update_profile(data: ProfileIn, user: User = Depends(current_user), db: Sess
 def students(q: str = Query(default="", max_length=120), user: User = Depends(current_user), db: Session = Depends(get_db)):
     stmt = select(User).where(User.available.is_(True), User.id != user.id)
     if q.strip():
-        term = f"%{q.strip()}%"
-        stmt = stmt.where(or_(User.full_name.ilike(term), User.skills.ilike(term), User.preferred_role.ilike(term)))
+        # autoescape: "%" and "_" typed by the user are literal text, not SQL wildcards.
+        term = q.strip()
+        stmt = stmt.where(or_(*(column.icontains(term, autoescape=True)
+                                for column in (User.full_name, User.skills, User.preferred_role))))
     return db.scalars(stmt.order_by(User.full_name).limit(100)).all()
 
 @router.post("/projects/{project_id}/invite", status_code=201)

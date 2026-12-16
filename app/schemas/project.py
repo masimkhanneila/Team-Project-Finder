@@ -20,6 +20,8 @@ class ProjectCreate(BaseModel):
         minimum = {"title": 3, "description": 15, "skills_required": 2}[info.field_name]
         if len(value) < minimum:
             raise ValueError(f"{info.field_name} must contain at least {minimum} non-space characters")
+        if info.field_name == "skills_required" and not value.replace(",", "").strip():
+            raise ValueError("List at least one skill")
         return value
 
     @field_validator("category")
@@ -55,6 +57,8 @@ class ProjectUpdate(BaseModel):
         minimum = {"title": 3, "description": 15, "skills_required": 2}[info.field_name]
         if len(value) < minimum:
             raise ValueError(f"{info.field_name} must contain at least {minimum} non-space characters")
+        if info.field_name == "skills_required" and not value.replace(",", "").strip():
+            raise ValueError("List at least one skill")
         return value
 
     @field_validator("category")
