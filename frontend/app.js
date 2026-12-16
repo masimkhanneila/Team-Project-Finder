@@ -1174,19 +1174,26 @@ async function projectDetail(id) {
         }
 
         if (state.user) {
-            savedButtons = `
-                <button class="btn btn-outline"
-                        data-action="save"
-                        data-id="${Number(project.id)}">
-                    Save project
-                </button>
+            const savedProjects = await api("/api/saved");
+            const isSaved = savedProjects.some(
+                savedProject => Number(savedProject.id) === Number(project.id)
+            );
 
-                <button class="btn btn-outline"
-                        data-action="unsave"
-                        data-id="${Number(project.id)}">
-                    Remove saved
-                </button>
-            `;
+            savedButtons = isSaved
+                ? `
+                    <button class="btn btn-outline"
+                            data-action="unsave"
+                            data-id="${Number(project.id)}">
+                        Remove saved
+                    </button>
+                `
+                : `
+                    <button class="btn btn-outline"
+                            data-action="save"
+                            data-id="${Number(project.id)}">
+                        Save project
+                    </button>
+                `;
         }
 
         const categoryClass = escapeHtml(project.category.split(" ")[0]);
@@ -1459,6 +1466,7 @@ async function saveProject(id, save) {
     showToast(save ? "Project saved" : "Removed from saved");
 
     await renderView();
+    await projectDetail(id);
 }
 
 async function deleteProject(id) {
