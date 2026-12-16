@@ -68,8 +68,10 @@ def detail_out(db: Session, project: Project) -> dict:
 def list_projects(db: Session, q: str = "", category: str = "", open_only: bool = False, owner_id: int | None = None) -> list[dict]:
     stmt = select(Project).options(selectinload(Project.owner)).order_by(Project.created_at.desc(), Project.id.desc()).limit(100)
     if q.strip():
-        needle = f"%{q.strip()}%"
-        stmt = stmt.where(or_(Project.title.ilike(needle), Project.description.ilike(needle), Project.skills_required.ilike(needle)))
+        # autoescape: "%" and "_" typed by the user are literal text, not SQL wildcards.
+        term = q.strip()
+        stmt = stmt.where(or_(*(column.icontains(term, autoescape=True)
+                                for column in (Project.title, Project.description, Project.skills_required))))
     if category:
         stmt = stmt.where(Project.category == category)
     if open_only:

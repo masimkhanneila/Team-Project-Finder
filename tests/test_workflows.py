@@ -151,9 +151,17 @@ def test_community_workflow(client, accounts):
     p = client.post('/api/projects', headers=owner, json={'title':'New project','description':'A project for university students','skills_required':'Python, SQL','team_size':3,'roles':'Backend, Designer'}).json()
     pid = p['id']
     assert client.put(f'/api/saved/{pid}', headers=student).status_code == 204
-    assert client.get('/api/saved',headers=student).json()[0]['id'] == pid
+    # Saving twice is idempotent and must not create duplicate bookmarks.
+    assert client.put(f'/api/saved/{pid}', headers=student).status_code == 204
+    assert [item['id'] for item in client.get('/api/saved', headers=student).json()] == [pid]
     assert client.get('/api/saved',headers=other).json() == []
     assert client.delete(f'/api/saved/{pid}',headers=student).status_code == 204
+    # Removing an already-absent bookmark is also safe.
+    assert client.delete(f'/api/saved/{pid}',headers=student).status_code == 204
+    assert client.get('/api/saved', headers=student).json() == []
+    assert client.get('/api/saved').status_code == 401
+    assert client.put(f'/api/saved/{pid}').status_code == 401
+    assert client.delete(f'/api/saved/{pid}').status_code == 401
     assert client.post(f'/api/projects/{pid}/invite',headers=other,json={'student_id':sid,'role':'backend'}).status_code == 403
     invite = client.post(f'/api/projects/{pid}/invite',headers=owner,json={'student_id':sid,'role':'Backend'})
     assert invite.status_code == 201, invite.text
