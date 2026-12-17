@@ -778,6 +778,8 @@ a {
 
 .detail-top .muted {
     margin-left: auto;
+    margin-right: 45px;
+    white-space: nowrap;
 }
 
 .detail-actions {
